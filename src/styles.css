@@ -241,7 +241,8 @@ body {
   margin: 28px 0;
 }
 .iipe-sidebar {
-  width: 220px;
+  position: relative;
+  width: var(--iipe-sidebar-width, 220px);
   flex-shrink: 0;
   background: var(--iipe-surface);
   border: 1px solid var(--iipe-border);
@@ -249,6 +250,44 @@ body {
   padding: 10px;
   box-shadow: var(--iipe-shadow);
   transition: width 0.18s ease;
+}
+/* Dragging resizes continuously — no easing, or it lags behind the pointer. */
+.iipe-sidebar.resizing {
+  transition: none;
+}
+/* Right-edge grab handle for pointer/keyboard resizing. */
+.iipe-sidebar-resize {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  right: -4px;
+  width: 10px;
+  z-index: 1;
+  cursor: col-resize;
+  touch-action: none;
+  border-radius: 5px;
+}
+.iipe-sidebar-resize::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 4px;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+.iipe-sidebar-resize:hover::after,
+.iipe-sidebar-resize:focus-visible::after,
+.iipe-sidebar.resizing .iipe-sidebar-resize::after {
+  background: var(--iipe-primary);
+}
+.iipe-sidebar-resize:focus-visible {
+  outline: none;
+}
+.iipe-sidebar.collapsed .iipe-sidebar-resize {
+  display: none;
 }
 .iipe-sidebar-toggle {
   display: flex;
@@ -1085,6 +1124,10 @@ img, video, canvas, svg {
 @media (max-width: 768px) {
   .iipe-container {
     padding: 0 12px;
+  }
+  /* Stacked layout: the sidebar spans the row, so resizing is disabled. */
+  .iipe-sidebar-resize {
+    display: none;
   }
   .iipe-shell {
     flex-direction: column;
