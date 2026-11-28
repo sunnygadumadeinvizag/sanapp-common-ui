@@ -24,11 +24,11 @@ export type SessionGuardProps = {
  *   the app session cookie's expiry keeps moving (capped by the server's
  *   absolute maximum session length).
  * - SSO validation: every `statusIntervalMs` the app asks the SSO whether the
- *   central session is still valid, so signing out in ANY tab or ANY app ends
- *   the session everywhere.
- * - Multi-tab: same-app tabs share activity via BroadcastChannel; a logout in
- *   one tab signs out every tab, and each tab returns to the page it was on
- *   after re-login (current path is carried through the logout chain).
+ *   central session is still valid and belongs to the same user. If a new SSO
+ *   user is already signed in (`sso_user_changed` / `hasSsoSession: true`), it
+ *   silently re-authenticates via /api/start-oauth instead of logging the new
+ *   user out; otherwise it runs the full logout flow.
+ * - Handles bfcache (`pageshow` persisted) and multi-tab sync cleanly.
  */
 export function SessionGuard({
   idleTimeoutMs = 30 * 60 * 1000,
@@ -74,6 +74,14 @@ export function SessionGuard({
       window.location.assign(`${apiPath(logoutPath)}?${q.toString()}`);
     }
 
+    function reauthenticate() {
+      if (loggedOut.current) return;
+      loggedOut.current = true;
+      const current = window.location.pathname + window.location.search;
+      const q = new URLSearchParams({ returnTo: current });
+      window.location.replace(`${apiPath("/api/start-oauth")}?${q.toString()}`);
+    }
+
     function onActivity() {
       lastActivity.current = Date.now();
       const now = Date.now();
@@ -81,7 +89,7 @@ export function SessionGuard({
         lastKeepalive.current = now;
         fetch(apiPath("/api/session/keepalive"), { method: "POST", credentials: "same-origin" })
           .then((r) => {
-            if (r.status === 401) doLogout("expired");
+            if (r.status === 401) checkStatus();
           })
           .catch(() => {
             /* transient network error — next activity will retry */
@@ -100,25 +108,18 @@ export function SessionGuard({
     };
     events.forEach((e) => window.addEventListener(e, handle, { passive: true }));
 
-    if (bc) {
-      bc.onmessage = (ev) => {
-        if (ev.data === "logout") doLogout("broadcast");
-        else if (ev.data === "activity") lastActivity.current = Date.now();
-      };
-    }
-    const onStorage = (ev: StorageEvent) => {
-      if (ev.key === channel) doLogout("storage");
-    };
-    window.addEventListener("storage", onStorage);
-
     const activeIdleTimeout = { current: idleTimeoutMs };
 
     const checkStatus = () => {
-      fetch(apiPath("/api/session/status"), { credentials: "same-origin" })
+      fetch(apiPath("/api/session/status"), { credentials: "same-origin", cache: "no-store" })
         .then((r) => (r.ok ? r.json() : { valid: false }))
         .then((data) => {
           if (data && data.valid === false) {
-            doLogout("session-ended");
+            if (data.reason === "sso_user_changed" || data.hasSsoSession === true) {
+              reauthenticate();
+            } else {
+              doLogout("session-ended");
+            }
           }
           if (data && typeof data.idleTimeoutMs === "number" && data.idleTimeoutMs > 0) {
             activeIdleTimeout.current = data.idleTimeoutMs;
@@ -128,6 +129,22 @@ export function SessionGuard({
           /* SSO unreachable — keep the session until it is */
         });
     };
+
+    if (bc) {
+      bc.onmessage = (ev) => {
+        if (ev.data === "logout") checkStatus();
+        else if (ev.data === "activity") lastActivity.current = Date.now();
+      };
+    }
+    const onStorage = (ev: StorageEvent) => {
+      if (ev.key === channel) checkStatus();
+    };
+    window.addEventListener("storage", onStorage);
+
+    const onPageShow = (ev: PageTransitionEvent) => {
+      if (ev.persisted) checkStatus();
+    };
+    window.addEventListener("pageshow", onPageShow);
 
     // Immediate check on mount to sync dynamic timeout and verify session
     checkStatus();
@@ -145,6 +162,7 @@ export function SessionGuard({
       window.clearInterval(idleTimer);
       window.clearInterval(statusTimer);
       window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
       try {
         bc?.close();
       } catch {
