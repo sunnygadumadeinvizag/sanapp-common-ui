@@ -50,9 +50,6 @@ export function Footer({
           <div>
             <a href="mailto:support.erp@iipe.ac.in">support.erp@iipe.ac.in</a>
           </div>
-          <div>
-            <a href="mailto:academicsection@iipe.ac.in">academicsection@iipe.ac.in</a>
-          </div>
         </div>
 
         <div className="iipe-footer-block">
