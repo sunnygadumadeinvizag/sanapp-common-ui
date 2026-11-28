@@ -1,7 +1,6 @@
 "use client";
 import { apiPath, appUrl } from "../lib/api";
 import { FAVOURITES_EVENT, readFavourites, toggleFavourite } from "../lib/favourites";
-
 import { useEffect, useMemo, useState } from "react";
 
 export type AppEntry = {
@@ -9,15 +8,23 @@ export type AppEntry = {
   name: string;
   description?: string | null;
   url: string;
-  /** Category the super admin assigned (e.g. Finance, ESTB, Admin). */
   category?: string | null;
-  /** Whether the application should open in a new tab (set by the super admin in Main). */
   openInNewTab?: boolean;
 };
 
 type ViewMode = "category" | "all";
-
 const VIEW_KEY = "iipe-apps-menu-view";
+
+function GridIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      <rect x="3" y="14" width="7" height="7" rx="1.5" />
+    </svg>
+  );
+}
 
 function Star({ on }: { on: boolean }) {
   return (
@@ -55,18 +62,6 @@ function Chevron() {
   );
 }
 
-/**
- * "Apps" launcher dropdown shown in every app's header.
- *
- * - Search bar at the top filters across every application by name/category.
- * - "By category" (default): only the categories appear; each expands into a
- *   sub-dropdown with its applications.
- * - "View all": every application in one vertical list, grouped under
- *   category headings.
- * - ★ on every app — favourites are pinned into a section at the top.
- * Fetches the current user's accessible applications from the app's own
- * /api/my-apps endpoint (which asks IIPE Main).
- */
 export function AppsMenu({
   launcherHref,
   label = "Apps",
@@ -96,8 +91,6 @@ export function AppsMenu({
     } catch {
       /* ignore */
     }
-    // Live-sync with stars toggled elsewhere on the page (My Apps home) or in
-    // other tabs.
     const refresh = () => setFavs(readFavourites());
     window.addEventListener(FAVOURITES_EVENT, refresh);
     window.addEventListener("storage", refresh);
@@ -154,12 +147,15 @@ export function AppsMenu({
     setFavs(toggleFavourite(id));
   }
 
-  /** One app row: name only (no description) + star toggle. */
   function renderRow(a: AppEntry) {
     const on = favs.includes(a.clientId);
     return (
       <div key={a.clientId} className="iipe-apps-row">
-        <a href={appUrl(a.url)} target={a.openInNewTab ? "_blank" : "_self"} rel={a.openInNewTab ? "noreferrer" : undefined}>
+        <a
+          href={appUrl(a.url)}
+          target={a.openInNewTab ? "_blank" : "_self"}
+          rel={a.openInNewTab ? "noreferrer" : undefined}
+        >
           {a.name}
           {a.openInNewTab ? " ↗" : ""}
         </a>
@@ -180,7 +176,8 @@ export function AppsMenu({
   return (
     <details className="iipe-user-menu iipe-apps-menu">
       <summary aria-label="Apps menu">
-        <span style={{ fontWeight: 600 }}>🗂 <span className="iipe-apps-label">{label}</span></span>
+        <GridIcon />
+        <span className="iipe-apps-label">{label}</span>
       </summary>
       <div className="iipe-dropdown">
         <div className="iipe-dropdown-header">
@@ -207,7 +204,7 @@ export function AppsMenu({
               onClick={() => changeView("category")}
               aria-pressed={view === "category"}
             >
-              ▸ By category
+              By category
             </button>
             <button
               type="button"
@@ -215,7 +212,7 @@ export function AppsMenu({
               onClick={() => changeView("all")}
               aria-pressed={view === "all"}
             >
-              ☰ View all
+              View all
             </button>
           </div>
         )}
@@ -267,7 +264,17 @@ export function AppsMenu({
           </>
         )}
 
-        <a href={launcherHref}>All my applications…</a>
+        <a
+          href={launcherHref}
+          style={{
+            marginTop: 6,
+            borderTop: "1px solid var(--iipe-border)",
+            borderRadius: "0 0 7px 7px",
+            fontWeight: 600,
+          }}
+        >
+          All my applications →
+        </a>
       </div>
     </details>
   );

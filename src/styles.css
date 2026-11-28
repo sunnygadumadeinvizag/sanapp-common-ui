@@ -1,88 +1,126 @@
 /* ============================================================
-   IIPE Common UI — design system
+   IIPE Common UI — Modern Academics-inspired design system
    Shared by sanapp-sso, sanapp-main and all independent apps.
    Import once per application:  import "sanapp-common-ui/styles.css"
    ============================================================ */
 
 /* Cascade-layer order: utilities must beat components/base so shadcn/Tailwind
-   utility classes (e.g. text-primary-foreground on Button asChild links) win
-   over this file's global rules. This statement locks the order no matter
-   how/when the app imports this stylesheet. */
+   utility classes win over shared styles regardless of import order. */
 @layer theme, base, components, utilities;
 
 :root {
-  --iipe-primary: #0b5d4f;
-  --iipe-primary-dark: color-mix(in srgb, var(--iipe-primary) 82%, #000);
-  --iipe-primary-light: color-mix(in srgb, var(--iipe-primary) 12%, #fff);
+  --iipe-primary: #004499;
+  --iipe-primary-hover: color-mix(in srgb, var(--iipe-primary) 84%, #000);
+  --iipe-primary-dark: color-mix(in srgb, var(--iipe-primary) 64%, #000);
+  --iipe-primary-50: color-mix(in srgb, var(--iipe-primary) 7%, #fff);
+  --iipe-primary-100: color-mix(in srgb, var(--iipe-primary) 13%, #fff);
+  --iipe-primary-200: color-mix(in srgb, var(--iipe-primary) 26%, #fff);
+  --iipe-primary-light: var(--iipe-primary-50);
   --iipe-accent: #d9a441;
-  --iipe-bg: #f4f6f5;
+
+  --iipe-bg: #f9fafb;
   --iipe-surface: #ffffff;
-  --iipe-text: #1c2b28;
-  --iipe-muted: #5f6f6b;
-  --iipe-border: #dde5e2;
-  --iipe-danger: #b3261e;
-  --iipe-danger-light: color-mix(in srgb, var(--iipe-danger) 10%, #fff);
-  --iipe-success: #1b7f4d;
-  --iipe-success-light: color-mix(in srgb, var(--iipe-success) 12%, #fff);
-  --iipe-info: #1a5d8f;
-  --iipe-info-light: color-mix(in srgb, var(--iipe-info) 12%, #fff);
-  --iipe-warning: #9a6b00;
-  --iipe-warning-light: color-mix(in srgb, var(--iipe-warning) 14%, #fff);
-  --iipe-radius: 8px;
-  --iipe-shadow: 0 1px 3px rgba(16, 40, 34, 0.1);
-  --iipe-header-height: 60px;
+  --iipe-surface-subtle: #f3f4f6;
+  --iipe-text: #111827;
+  --iipe-text-secondary: #374151;
+  --iipe-muted: #6b7280;
+  --iipe-border: #e5e7eb;
+  --iipe-border-strong: #d1d5db;
+
+  --iipe-danger: #b91c1c;
+  --iipe-danger-light: #fef2f2;
+  --iipe-danger-border: #fecaca;
+  --iipe-success: #15803d;
+  --iipe-success-light: #ecfdf5;
+  --iipe-success-border: #bbf7d0;
+  --iipe-info: #0369a1;
+  --iipe-info-light: #f0f9ff;
+  --iipe-info-border: #bae6fd;
+  --iipe-warning: #b45309;
+  --iipe-warning-light: #fffbeb;
+  --iipe-warning-border: #fde68a;
+
+  --iipe-radius: 0.5rem;
+  --iipe-radius-lg: 0.75rem;
+  --iipe-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --iipe-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08),
+    0 2px 4px -2px rgba(15, 23, 42, 0.04);
+  --iipe-shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.14),
+    0 4px 10px -4px rgba(15, 23, 42, 0.06);
+  --iipe-header-height: 56px;
   color-scheme: light;
 }
 
-/* Dark theme — set on <html data-theme="dark"> by the theme toggle /
-   bootstrap script. The brand tints follow --iipe-primary, so admin-chosen
-   colors keep working in dark mode too. */
 [data-theme="dark"] {
-  --iipe-bg: #101614;
-  --iipe-surface: #1a231f;
-  --iipe-text: #e8efec;
-  --iipe-muted: #9aa8a3;
-  --iipe-border: #2c3a35;
-  --iipe-primary-light: color-mix(in srgb, var(--iipe-primary) 26%, #101614);
-  --iipe-danger-light: color-mix(in srgb, var(--iipe-danger) 22%, #101614);
-  --iipe-success-light: color-mix(in srgb, var(--iipe-success) 20%, #101614);
-  --iipe-info-light: color-mix(in srgb, var(--iipe-info) 20%, #101614);
-  --iipe-warning-light: color-mix(in srgb, var(--iipe-warning) 22%, #101614);
-  --iipe-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --iipe-bg: #0b1120;
+  --iipe-surface: #111827;
+  --iipe-surface-subtle: #1f2937;
+  --iipe-text: #f8fafc;
+  --iipe-text-secondary: #cbd5e1;
+  --iipe-muted: #94a3b8;
+  --iipe-border: #1e293b;
+  --iipe-border-strong: #334155;
+
+  --iipe-primary-50: color-mix(in srgb, var(--iipe-primary) 24%, #111827);
+  --iipe-primary-100: color-mix(in srgb, var(--iipe-primary) 34%, #111827);
+  --iipe-primary-200: color-mix(in srgb, var(--iipe-primary) 48%, #111827);
+  --iipe-primary-light: var(--iipe-primary-50);
+
+  --iipe-danger-light: color-mix(in srgb, var(--iipe-danger) 22%, #111827);
+  --iipe-danger-border: color-mix(in srgb, var(--iipe-danger) 45%, #111827);
+  --iipe-success-light: color-mix(in srgb, var(--iipe-success) 20%, #111827);
+  --iipe-success-border: color-mix(in srgb, var(--iipe-success) 42%, #111827);
+  --iipe-info-light: color-mix(in srgb, var(--iipe-info) 22%, #111827);
+  --iipe-info-border: color-mix(in srgb, var(--iipe-info) 45%, #111827);
+  --iipe-warning-light: color-mix(in srgb, var(--iipe-warning) 24%, #111827);
+  --iipe-warning-border: color-mix(in srgb, var(--iipe-warning) 45%, #111827);
+
+  --iipe-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --iipe-shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --iipe-shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.6);
   color-scheme: dark;
 }
 
-* {
-  box-sizing: border-box;
-}
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
 
-body {
-  margin: 0;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  background: var(--iipe-bg);
-  color: var(--iipe-text);
-  line-height: 1.55;
-  /* Fill the viewport so the header stays on top, the footer is pinned to the
-     bottom of the screen on large devices (short pages leave no gap), and
-     centered pages (login, access-denied) fill the space between. */
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-  min-height: 100dvh;
-  /* "clip" (not hidden) so position:sticky header keeps working while no
-     stray wide element can force sideways scrolling on phones. */
-  overflow-x: clip;
-}
+  body {
+    margin: 0;
+    font-family: var(--font-inter, "Inter"), ui-sans-serif, system-ui, -apple-system,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--iipe-bg);
+    color: var(--iipe-text);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
 
-/* Full-height centered content between the header and footer
-   (used by access-denied and the SSO auth pages). */
-.iipe-center-page {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 24px;
+  table {
+    max-width: 100%;
+    border-collapse: collapse;
+  }
+
+  pre,
+  code {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  img,
+  video,
+  canvas,
+  svg {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 @layer components {
@@ -93,1027 +131,1311 @@ body {
   a:hover {
     text-decoration: underline;
   }
-  /* A link wrapping block content IS the card (request rows, launcher and
-     admin tiles). Underlining it would underline every child at once, which
-     reads as the whole card being selected — keep the pointer cursor and
-     drop the decoration instead. Text links are unaffected. */
   a:has(> div, > p, > h1, > h2, > h3, > h4, > ul, > ol, > section),
   a:has(> div, > p, > h1, > h2, > h3, > h4, > ul, > ol, > section):hover {
     text-decoration: none;
   }
-}
 
-.iipe-container {
-  /* body is a flex column; an explicit width (not just max-width) keeps this
-     from collapsing to content width when its auto margins center it. */
-  width: 100%;
-  max-width: 1920px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
+  [data-theme="dark"] a {
+    color: color-mix(in srgb, var(--iipe-primary) 35%, #93c5fd);
+  }
 
-/* ---------- Header ---------- */
-.iipe-topbar {
-  background: var(--iipe-primary);
-  color: #fff;
-  height: var(--iipe-header-height);
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  box-shadow: var(--iipe-shadow);
-}
-.iipe-topbar-inner {
-  margin: 0 auto;
-  padding: 0 20px;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 24px;
-}
-.iipe-app-badge {
-  flex-shrink: 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #fff;
-  background: color-mix(in srgb, #fff 16%, transparent);
-  border: 1px solid color-mix(in srgb, #fff 32%, transparent);
-  border-radius: 999px;
-  padding: 3px 12px;
-  white-space: nowrap;
-}
-.iipe-topbar a {
-  color: inherit;
-  text-decoration: none;
-}
+  .iipe-center-page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 20px;
+    background: var(--iipe-bg);
+  }
 
-.iipe-logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  flex-shrink: 0;
-}
-/* The IIPE institute logo (transparent PNG) — sits on the colored header. */
-.iipe-logo-img {
-  height: 38px;
-  width: auto;
-  flex-shrink: 0;
-  display: block;
-  /* The emblem is a transparent PNG — show it on a white rounded chip like
-     the iipe.ac.in header/footer instead of floating on the brand color. */
-  background: #fff;
-  border-radius: 8px;
-  padding: 3px;
-}
-.iipe-logo-text {
-  display: flex;
-  flex-direction: column;
-}
-.iipe-logo-title {
-  font-weight: 700;
-  font-size: 1.05rem;
-  line-height: 1.15;
-  color: #fff;
-  white-space: nowrap;
-}
-.iipe-logo-sub {
-  display: block;
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  opacity: 0.85;
-  text-transform: uppercase;
-  line-height: 1.2;
-}
+  /* Legacy container helper (kept for pages outside PageShell) */
+  .iipe-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
 
-/* ---------- Nav ---------- */
-.iipe-nav {
-  display: flex;
-  gap: 4px;
-  flex: 1;
-}
-.iipe-nav-item {
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  opacity: 0.9;
-}
-.iipe-nav-item:hover {
-  background: rgba(255, 255, 255, 0.12);
-  text-decoration: none;
-  opacity: 1;
-}
-.iipe-nav-item.active {
-  background: rgba(255, 255, 255, 0.18);
-  opacity: 1;
-  font-weight: 600;
-}
-
-/* ---------- Theme toggle (light / dark / system) ---------- */
-.iipe-theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 999px;
-  color: #fff;
-  cursor: pointer;
-  padding: 5px 12px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.iipe-theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.24);
-}
-
-/* ---------- Sidebar ---------- */
-.iipe-shell {
-  display: flex;
-  gap: 24px;
-  align-items: flex-start;
-  margin: 28px 0;
-}
-.iipe-sidebar {
-  position: relative;
-  width: var(--iipe-sidebar-width, 220px);
-  flex-shrink: 0;
-  background: var(--iipe-surface);
-  border: 1px solid var(--iipe-border);
-  border-radius: var(--iipe-radius);
-  padding: 10px;
-  box-shadow: var(--iipe-shadow);
-  transition: width 0.18s ease;
-}
-/* Dragging resizes continuously — no easing, or it lags behind the pointer. */
-.iipe-sidebar.resizing {
-  transition: none;
-}
-/* Right-edge grab handle for pointer/keyboard resizing. */
-.iipe-sidebar-resize {
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  right: -4px;
-  width: 10px;
-  z-index: 1;
-  cursor: col-resize;
-  touch-action: none;
-  border-radius: 5px;
-}
-.iipe-sidebar-resize::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 4px;
-  width: 2px;
-  border-radius: 2px;
-  background: transparent;
-  transition: background 0.15s ease;
-}
-.iipe-sidebar-resize:hover::after,
-.iipe-sidebar-resize:focus-visible::after,
-.iipe-sidebar.resizing .iipe-sidebar-resize::after {
-  background: var(--iipe-primary);
-}
-.iipe-sidebar-resize:focus-visible {
-  outline: none;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-resize {
-  display: none;
-}
-.iipe-sidebar-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: 8px;
-  padding: 5px 0;
-  border: 1px solid var(--iipe-border);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--iipe-muted);
-  cursor: pointer;
-}
-.iipe-sidebar-toggle:hover {
-  background: var(--iipe-primary-light);
-  color: var(--iipe-primary);
-}
-.iipe-sidebar-app {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  border-bottom: 1px solid var(--iipe-border);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--iipe-primary);
-  white-space: nowrap;
-  overflow: hidden;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-app {
-  justify-content: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--iipe-border);
-}
-
-/* Expanded mode: glyphs are hidden, plain labels as before */
-.iipe-sidebar-glyph {
-  display: none;
-}
-/* Collapsed: narrow icon rail with initials + tooltips */
-.iipe-sidebar.collapsed {
-  width: 54px;
-  padding: 10px 6px;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-toggle {
-  width: 100%;
-  padding: 4px 0;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 0;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-label {
-  display: none;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--iipe-primary);
-  background: var(--iipe-primary-light);
-}
-.iipe-sidebar.collapsed .iipe-sidebar-item:hover .iipe-sidebar-glyph {
-  background: color-mix(in srgb, var(--iipe-primary) 22%, #fff);
-}
-.iipe-sidebar.collapsed .iipe-sidebar-item.active .iipe-sidebar-glyph {
-  background: var(--iipe-primary);
-  color: #fff;
-}
-/* Headings collapse to a thin divider */
-.iipe-sidebar.collapsed .iipe-sidebar-heading {
-  height: 1px;
-  margin: 9px 4px;
-  padding: 0;
-  overflow: hidden;
-  text-indent: -9999px;
-  background: var(--iipe-border);
-  border-radius: 0;
-}
-.iipe-sidebar.collapsed .iipe-sidebar-heading:hover {
-  background: var(--iipe-border);
-}
-.iipe-sidebar-item {
-  display: block;
-  padding: 9px 12px;
-  border-radius: 6px;
-  font-size: 0.92rem;
-  color: var(--iipe-text);
-}
-.iipe-sidebar-item:hover {
-  background: var(--iipe-primary-light);
-  text-decoration: none;
-}
-.iipe-sidebar-item.active {
-  background: var(--iipe-primary);
-  color: #fff;
-  font-weight: 600;
-}
-.iipe-sidebar-heading {
-  display: block;
-  padding: 8px 12px 4px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--iipe-muted);
-}
-.iipe-sidebar-heading:hover {
-  color: var(--iipe-primary);
-  background: none;
-  text-decoration: none;
-}
-.iipe-content {
-  flex: 1;
-  min-width: 0;
-}
-
-/* ---------- User menu ---------- */
-.iipe-user-menu {
-  position: relative;
-  flex-shrink: 0;
-}
-.iipe-user-menu > summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 0.85rem;
-}
-.iipe-user-menu > summary::-webkit-details-marker {
-  display: none;
-}
-.iipe-user-menu[open] > summary {
-  background: rgba(255, 255, 255, 0.2);
-}
-/* Profile picture (from the SSO) — replaces the initials badge when present. */
-.iipe-user-avatar-img {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  flex-shrink: 0;
-}
-.iipe-user-avatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--iipe-accent);
-  color: var(--iipe-primary-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.75rem;
-}
-.iipe-dropdown {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 6px);
-  min-width: 230px;
-  background: var(--iipe-surface);
-  color: var(--iipe-text);
-  border: 1px solid var(--iipe-border);
-  border-radius: var(--iipe-radius);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-  padding: 8px;
-  z-index: 60;
-}
-.iipe-dropdown-header {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--iipe-border);
-  margin-bottom: 6px;
-}
-.iipe-dropdown-name {
-  font-weight: 600;
-  font-size: 0.9rem;
-}
-.iipe-dropdown-meta {
-  font-size: 0.78rem;
-  color: var(--iipe-muted);
-}
-.iipe-dropdown a,
-.iipe-dropdown button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 0.88rem;
-  background: none;
-  border: none;
-  color: var(--iipe-text);
-  cursor: pointer;
-}
-.iipe-dropdown a:hover,
-.iipe-dropdown button:hover {
-  background: var(--iipe-primary-light);
-  text-decoration: none;
-}
-.iipe-dropdown .iipe-danger-link {
-  color: var(--iipe-danger);
-}
-.iipe-dropdown-section {
-  padding: 8px 10px 2px;
-  margin-top: 6px;
-  border-top: 1px solid var(--iipe-border);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--iipe-muted);
-}
-
-/* ---------- Apps launcher dropdown (search + category submenus + favourites) ---------- */
-.iipe-apps-menu .iipe-dropdown {
-  min-width: 300px;
-  max-height: min(70vh, 560px);
-  overflow-y: auto;
-}
-.iipe-apps-search {
-  padding: 2px 2px 8px;
-}
-.iipe-apps-search .iipe-input {
-  width: 100%;
-  padding: 6px 10px;
-  font-size: 0.85rem;
-}
-.iipe-apps-viewtoggle {
-  display: flex;
-  gap: 4px;
-  padding: 0 2px 8px;
-  border-bottom: 1px solid var(--iipe-border);
-  margin-bottom: 4px;
-}
-.iipe-apps-viewtoggle button {
-  flex: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 5px 8px;
-  border: 1px solid var(--iipe-border);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--iipe-muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.iipe-apps-viewtoggle button:hover {
-  color: var(--iipe-primary);
-  border-color: var(--iipe-primary);
-}
-.iipe-apps-viewtoggle button.on {
-  background: var(--iipe-primary-light);
-  color: var(--iipe-primary);
-  border-color: var(--iipe-primary);
-}
-/* Collapsible category sub-dropdown ("By category" view) */
-.iipe-apps-submenu > summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--iipe-text);
-}
-.iipe-apps-submenu > summary::-webkit-details-marker {
-  display: none;
-}
-.iipe-apps-submenu > summary:hover {
-  background: var(--iipe-primary-light);
-}
-.iipe-apps-submenu-name {
-  flex: 1;
-  min-width: 0;
-}
-.iipe-apps-submenu[open] > summary {
-  color: var(--iipe-primary);
-}
-.iipe-apps-submenu[open] > summary svg {
-  transform: rotate(90deg);
-}
-.iipe-apps-submenu > summary svg {
-  transition: transform 0.12s ease;
-  color: var(--iipe-muted);
-}
-.iipe-apps-submenu-items {
-  padding-left: 8px;
-}
-.iipe-apps-row {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  border-radius: 6px;
-}
-.iipe-apps-row:hover {
-  background: var(--iipe-primary-light);
-}
-.iipe-apps-row > a {
-  flex: 1;
-  min-width: 0;
-}
-.iipe-apps-star {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  padding: 4px;
-  border-radius: 6px;
-  color: var(--iipe-muted);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.iipe-dropdown .iipe-apps-star {
-  width: 36px;
-  padding: 8px 4px;
-}
-.iipe-apps-star:hover {
-  color: var(--iipe-primary);
-}
-.iipe-apps-star.on {
-  color: #e8a300;
-}
-.iipe-apps-star.on:hover {
-  color: #c78a00;
-}
-
-/* ---------- Notifications ---------- */
-.iipe-notif {
-  position: relative;
-}
-.iipe-notif > summary {
-  list-style: none;
-  cursor: pointer;
-  position: relative;
-  padding: 6px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 0.9rem;
-  display: inline-flex;
-  align-items: center;
-  color: #fff;
-}
-.iipe-notif > summary::-webkit-details-marker {
-  display: none;
-}
-.iipe-notif-menu .iipe-dropdown {
-  min-width: 320px;
-  max-height: min(70vh, 560px);
-  overflow-y: auto;
-}
-.iipe-notif-markall {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--iipe-primary);
-}
-.iipe-notif-item {
-  padding: 8px 10px !important;
-  border-radius: 6px;
-}
-.iipe-notif-item.unread {
-  background: var(--iipe-primary-light);
-}
-.iipe-notif-item.unread:hover {
-  background: color-mix(in srgb, var(--iipe-primary) 20%, transparent);
-}
-.iipe-notif-title {
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.iipe-notif-item:not(.unread) .iipe-notif-title {
-  font-weight: 500;
-  color: var(--iipe-text);
-}
-.iipe-notif-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--iipe-accent);
-  flex-shrink: 0;
-}
-.iipe-notif-badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  background: var(--iipe-danger);
-  color: #fff;
-  border-radius: 999px;
-  font-size: 0.62rem;
-  padding: 1px 5px;
-  min-width: 16px;
-  text-align: center;
-}
-
-/* ---------- Breadcrumb ---------- */
-.iipe-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.85rem;
-  color: var(--iipe-muted);
-  margin: 18px 0 14px;
-}
-.iipe-breadcrumb a {
-  color: var(--iipe-primary);
-}
-.iipe-breadcrumb-sep {
-  opacity: 0.5;
-}
-
-/* ---------- Footer ---------- */
-/* ---------- Footer (institute style, mirrors iipe.ac.in) ---------- */
-.iipe-footer {
-  background: var(--iipe-primary);
-  color: #eef5f2;
-  margin-top: auto;
-  padding: 0;
-}
-.iipe-footer-grid {
-  margin: 0 auto;
-  padding: 30px 20px 22px;
-  display: grid;
-  grid-template-columns: 2fr 1.2fr 1fr 1fr;
-  gap: 28px;
-}
-.iipe-footer-brand {
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-}
-.iipe-footer-logo {
-  height: 64px;
-  width: auto;
-  flex-shrink: 0;
-  background: #fff;
-  border-radius: 10px;
-  padding: 6px;
-}
-.iipe-footer-portal-title {
-  font-weight: 800;
-  font-size: 1.12rem;
-  letter-spacing: 0.03em;
-  line-height: 1.25;
-  color: #fff;
-  margin-bottom: 2px;
-}
-.iipe-footer-institute {
-  font-weight: 700;
-  font-size: 0.88rem;
-  letter-spacing: 0.03em;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.95);
-}
-.iipe-footer-native {
-  font-size: 0.85rem;
-  margin-top: 4px;
-  opacity: 0.92;
-}
-.iipe-footer-block {
-  font-size: 0.85rem;
-  line-height: 1.6;
-}
-.iipe-footer-block h4 {
-  margin: 0 0 8px;
-  font-size: 0.78rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #fff;
-  opacity: 0.9;
-}
-.iipe-footer-block a {
-  display: block;
-  color: inherit;
-  padding: 2px 0;
-}
-.iipe-footer-block a:hover {
-  color: #fff;
-  text-decoration: underline;
-}
-.iipe-footer-tagline {
-  font-style: italic;
-  margin-top: 6px;
-  opacity: 0.85;
-  font-size: 0.8rem;
-}
-.iipe-footer-credit {
-  margin-top: 8px;
-  opacity: 0.9;
-  font-size: 0.78rem;
-  cursor: pointer;
-  pointer-events: auto;
-}
-/* The developer's name is hidden by default and revealed when hovering
-   "Designed & Developed by" or the bottom bar, or on focus/click. */
-.iipe-footer-credit-name {
-  display: inline-block;
-  max-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  opacity: 0;
-  vertical-align: bottom;
-  font-weight: 600;
-  color: #fff;
-  transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, margin-left 0.25s ease;
-}
-/* The credit phrase is inline-block inside the bottom line */
-.iipe-footer-bottom .iipe-footer-credit {
-  display: inline-block;
-  margin-top: 0;
-  font-size: inherit;
-  opacity: inherit;
-  cursor: pointer;
-  pointer-events: auto;
-}
-.iipe-footer-bottom .iipe-footer-credit:hover,
-.iipe-footer-bottom .iipe-footer-credit:focus-visible,
-.iipe-footer-bottom .iipe-footer-credit:focus-within {
-  opacity: 1;
-}
-.iipe-footer-credit:hover .iipe-footer-credit-name,
-.iipe-footer-credit:focus-within .iipe-footer-credit-name,
-.iipe-footer-bottom:hover .iipe-footer-credit-name {
-  max-width: 300px;
-  opacity: 1;
-  margin-left: 4px;
-}
-.iipe-footer-bottom {
-  border-top: 1px solid rgba(255, 255, 255, 0.18);
-}
-.iipe-footer-bottom > span {
-  display: block;
-  margin: 0 auto;
-  padding: 12px 20px;
-  font-size: 0.78rem;
-  opacity: 0.9;
-  text-align: center;
-}
-
-/* ---------- Cards & layout ---------- */
-.iipe-card {
-  background: var(--iipe-surface);
-  border: 1px solid var(--iipe-border);
-  border-radius: var(--iipe-radius);
-  padding: 20px;
-  box-shadow: var(--iipe-shadow);
-  margin-bottom: 18px;
-}
-.iipe-card h2,
-.iipe-card h3 {
-  margin-top: 0;
-}
-.iipe-grid {
-  display: grid;
-  gap: 18px;
-}
-.iipe-grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-}
-.iipe-page-title {
-  margin: 26px 0 6px;
-  font-size: 1.5rem;
-}
-.iipe-page-sub {
-  color: var(--iipe-muted);
-  margin: 0 0 20px;
-  font-size: 0.95rem;
-}
-
-/* ---------- Buttons & forms ---------- */
-.iipe-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid transparent;
-  font-size: 0.88rem;
-  font-weight: 600;
-  /* Buttons center their own text — don't inherit the roomy body
-     line-height (1.55), which makes single-word labels sit off-center. */
-  line-height: 1.2;
-  cursor: pointer;
-  background: var(--iipe-primary);
-  color: #fff;
-  text-decoration: none;
-}
-.iipe-btn:hover {
-  background: var(--iipe-primary-dark);
-  text-decoration: none;
-}
-.iipe-btn.secondary {
-  background: var(--iipe-surface);
-  color: var(--iipe-text);
-  border-color: var(--iipe-border);
-}
-.iipe-btn.secondary:hover {
-  background: var(--iipe-primary-light);
-}
-.iipe-btn.danger {
-  background: var(--iipe-danger);
-}
-.iipe-btn.danger:hover {
-  filter: brightness(0.9);
-}
-.iipe-btn.ghost {
-  background: none;
-  color: var(--iipe-primary);
-}
-.iipe-btn.ghost:hover {
-  background: var(--iipe-primary-light);
-}
-.iipe-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.iipe-field {
-  margin-bottom: 14px;
-}
-.iipe-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  margin-bottom: 5px;
-}
-.iipe-input,
-.iipe-select,
-.iipe-textarea {
-  width: 100%;
-  padding: 9px 11px;
-  border: 1px solid var(--iipe-border);
-  border-radius: 6px;
-  font-size: 0.92rem;
-  background: var(--iipe-surface);
-  color: var(--iipe-text);
-}
-.iipe-input:focus,
-.iipe-select:focus,
-.iipe-textarea:focus {
-  outline: 2px solid var(--iipe-primary);
-  outline-offset: -1px;
-}
-.iipe-form-actions {
-  display: flex;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-/* ---------- Table ---------- */
-.iipe-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-.iipe-table th,
-.iipe-table td {
-  text-align: left;
-  padding: 10px 12px;
-  border-bottom: 1px solid var(--iipe-border);
-}
-.iipe-table th {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--iipe-muted);
-}
-.iipe-table tr:last-child td {
-  border-bottom: none;
-}
-.iipe-table-scroll {
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* ---------- Badges / alerts ---------- */
-.iipe-badge {
-  display: inline-block;
-  padding: 2px 9px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  background: var(--iipe-primary-light);
-  color: var(--iipe-primary);
-}
-.iipe-badge.accent {
-  background: var(--iipe-warning-light);
-  color: var(--iipe-warning);
-}
-.iipe-badge.danger {
-  background: var(--iipe-danger-light);
-  color: var(--iipe-danger);
-}
-
-.iipe-alert {
-  padding: 12px 16px;
-  border-radius: var(--iipe-radius);
-  font-size: 0.9rem;
-  margin-bottom: 16px;
-  border: 1px solid var(--iipe-border);
-  background: var(--iipe-info-light);
-  color: var(--iipe-info);
-}
-.iipe-alert.success {
-  background: var(--iipe-success-light);
-  color: var(--iipe-success);
-}
-.iipe-alert.danger {
-  background: var(--iipe-danger-light);
-  color: var(--iipe-danger);
-}
-
-.iipe-muted {
-  color: var(--iipe-muted);
-  font-size: 0.85rem;
-}
-.iipe-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-.iipe-spacer {
-  flex: 1;
-}
-
-/* ---------- Modal ---------- */
-.iipe-modal-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.45);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 100;
-}
-.iipe-modal {
-  background: var(--iipe-surface);
-  border-radius: var(--iipe-radius);
-  padding: 20px;
-  width: 100%;
-  max-width: 460px;
-  max-height: 90vh;
-  overflow-y: auto;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-}
-
-/* Responsive tables, media and pre elements */
-.iipe-table-responsive {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  margin-bottom: 1rem;
-}
-
-table {
-  max-width: 100%;
-  border-collapse: collapse;
-}
-
-pre, code {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-img, video, canvas, svg {
-  max-width: 100%;
-  height: auto;
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 900px) {
+  /* ---------- Sticky Top Chrome ---------- */
+  .iipe-topbar {
+    background: var(--iipe-primary);
+    color: #ffffff;
+    height: var(--iipe-header-height);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: 0 2px 8px rgba(0, 24, 64, 0.18);
+  }
   .iipe-topbar-inner {
-    gap: 12px;
-    padding: 0 12px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 20px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
   }
-  .iipe-nav {
-    overflow-x: auto;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+  .iipe-topbar-inner.iipe-topbar-constrained {
+    max-width: 1400px;
+    padding: 0 24px;
   }
-  .iipe-nav::-webkit-scrollbar {
+  .iipe-topbar a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .iipe-menu-btn {
     display: none;
-  }
-  .iipe-nav-item {
-    white-space: nowrap;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    margin-left: -4px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
     flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .iipe-menu-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+  }
+
+  .iipe-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    flex-shrink: 0;
+    transition: opacity 0.15s ease;
+  }
+  .iipe-logo:hover {
+    opacity: 0.92;
+    text-decoration: none;
+  }
+  .iipe-logo-img {
+    height: 34px;
+    width: 34px;
+    object-fit: contain;
+    flex-shrink: 0;
+    display: block;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 3px;
+  }
+  .iipe-logo-text {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
   }
   .iipe-logo-title {
-    font-size: 0.95rem;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: -0.02em;
     white-space: nowrap;
   }
   .iipe-logo-sub {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .iipe-app-divider {
+    display: inline-flex;
+    align-items: center;
+    border-left: 1px solid rgba(255, 255, 255, 0.25);
+    padding-left: 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- Primary Nav ---------- */
+  .iipe-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+  }
+  .iipe-nav-item {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.88);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .iipe-nav-item:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .iipe-nav-item.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+
+  /* ---------- Topbar Action Buttons ---------- */
+  .iipe-theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    padding: 0;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .iipe-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+  }
+
+  /* ---------- Full-Bleed Workspace & Sticky Left Sidebar ---------- */
+  .iipe-workspace {
+    display: flex;
+    width: 100%;
+    flex: 1;
+    align-items: stretch;
+  }
+  .iipe-main {
+    flex: 1;
+    min-width: 0;
+    background: var(--iipe-bg);
+    display: flex;
+    flex-direction: column;
+  }
+  .iipe-page-inner {
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 28px 36px;
+  }
+
+  .iipe-sidebar {
+    position: sticky;
+    top: var(--iipe-header-height);
+    align-self: flex-start;
+    height: calc(100vh - var(--iipe-header-height));
+    height: calc(100dvh - var(--iipe-header-height));
+    width: var(--iipe-sidebar-width, 256px);
+    flex-shrink: 0;
+    background: var(--iipe-surface);
+    border-right: 1px solid var(--iipe-border);
+    display: flex;
+    flex-direction: column;
+    transition: width 0.18s ease;
+    z-index: 30;
+  }
+  .iipe-sidebar.resizing {
+    transition: none;
+  }
+
+  .iipe-sidebar-resize {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: -3px;
+    width: 8px;
+    z-index: 10;
+    cursor: col-resize;
+    touch-action: none;
+    user-select: none;
+  }
+  .iipe-sidebar-resize::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 3px;
+    width: 2px;
+    background: transparent;
+    transition: background 0.15s ease;
+  }
+  .iipe-sidebar-resize:hover::after,
+  .iipe-sidebar-resize:focus-visible::after,
+  .iipe-sidebar.resizing .iipe-sidebar-resize::after {
+    background: var(--iipe-primary-200);
+  }
+  .iipe-sidebar-resize:focus-visible {
+    outline: none;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-resize {
     display: none;
   }
-  .iipe-user-name {
+
+  .iipe-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 48px;
+    padding: 0 12px;
+    border-bottom: 1px solid var(--iipe-border);
+    flex-shrink: 0;
+    gap: 8px;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-head {
+    justify-content: center;
+    padding: 0 8px;
+  }
+  .iipe-sidebar-head-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--iipe-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-head-title {
     display: none;
   }
+  .iipe-sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--iipe-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .iipe-sidebar-toggle:hover {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+  }
+
+  .iipe-sidebar-search-wrap {
+    padding: 10px 10px 6px;
+    flex-shrink: 0;
+  }
+  .iipe-sidebar-search-box {
+    position: relative;
+  }
+  .iipe-sidebar-search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--iipe-muted);
+    pointer-events: none;
+    display: inline-flex;
+  }
+  .iipe-sidebar-search {
+    width: 100%;
+    height: 34px;
+    padding: 6px 10px 6px 31px;
+    border: 1px solid var(--iipe-border-strong);
+    border-radius: 7px;
+    background: var(--iipe-surface);
+    color: var(--iipe-text);
+    font-size: 0.8125rem;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .iipe-sidebar-search::placeholder {
+    color: var(--iipe-muted);
+  }
+  .iipe-sidebar-search:focus {
+    outline: none;
+    border-color: var(--iipe-primary);
+    box-shadow: 0 0 0 3px var(--iipe-primary-100);
+  }
+
+  .iipe-sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-nav {
+    padding: 10px 6px;
+  }
+
+  .iipe-sidebar-glyph {
+    display: none;
+  }
+  .iipe-sidebar.collapsed {
+    width: 64px;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 0;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-label {
+    display: none;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-glyph {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--iipe-text-secondary);
+    background: var(--iipe-surface-subtle);
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-item:hover .iipe-sidebar-glyph {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-item.active .iipe-sidebar-glyph {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+    box-shadow: inset 0 0 0 1px var(--iipe-primary-200);
+  }
+  .iipe-sidebar.collapsed .iipe-sidebar-heading {
+    height: 1px;
+    margin: 8px 6px;
+    padding: 0;
+    overflow: hidden;
+    text-indent: -9999px;
+    background: var(--iipe-border);
+    border-radius: 0;
+  }
+  .iipe-sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--iipe-text-secondary);
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .iipe-sidebar-item:hover {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+    text-decoration: none;
+  }
+  .iipe-sidebar-item.active {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--iipe-primary);
+  }
+  [data-theme="dark"] .iipe-sidebar-item.active,
+  [data-theme="dark"] .iipe-sidebar-item:hover {
+    color: color-mix(in srgb, var(--iipe-primary) 30%, #ffffff);
+  }
+  .iipe-sidebar-heading {
+    display: block;
+    padding: 12px 12px 4px;
+    margin-top: 4px;
+    border-top: 1px solid var(--iipe-border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--iipe-muted);
+    border-radius: 0;
+  }
+  .iipe-sidebar-heading:first-child {
+    border-top: none;
+    margin-top: 0;
+  }
+  .iipe-sidebar-heading:hover {
+    color: var(--iipe-muted);
+    background: none;
+    text-decoration: none;
+  }
+
+  /* Mobile sidebar drawer */
+  .iipe-sidebar-drawer-backdrop {
+    display: none;
+  }
+  .iipe-sidebar-mobile-close {
+    display: none;
+  }
+
+  /* ---------- User menu ---------- */
+  .iipe-user-menu {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .iipe-user-menu > summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 10px;
+    border-radius: 8px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .iipe-user-menu > summary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+  .iipe-user-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+  .iipe-user-menu[open] > summary {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+  }
+  .iipe-user-avatar-img {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    flex-shrink: 0;
+  }
+  .iipe-user-avatar {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.72rem;
+    flex-shrink: 0;
+  }
+  .iipe-user-role-tag {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: rgba(255, 255, 255, 0.92);
+  }
+  .iipe-dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    min-width: 256px;
+    background: var(--iipe-surface);
+    color: var(--iipe-text);
+    border: 1px solid var(--iipe-border);
+    border-radius: var(--iipe-radius-lg);
+    box-shadow: var(--iipe-shadow-lg);
+    padding: 6px;
+    z-index: 60;
+  }
+  .iipe-dropdown-header {
+    padding: 8px 10px 10px;
+    border-bottom: 1px solid var(--iipe-border);
+    margin-bottom: 4px;
+  }
+  .iipe-dropdown-name {
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--iipe-text);
+  }
+  .iipe-dropdown-meta {
+    font-size: 0.75rem;
+    color: var(--iipe-muted);
+    margin-top: 2px;
+  }
+  .iipe-dropdown a,
+  .iipe-dropdown button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    color: var(--iipe-text-secondary);
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .iipe-dropdown a:hover,
+  .iipe-dropdown button:hover {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+    text-decoration: none;
+  }
+  [data-theme="dark"] .iipe-dropdown a:hover,
+  [data-theme="dark"] .iipe-dropdown button:hover {
+    color: #ffffff;
+  }
+  .iipe-dropdown .iipe-danger-link {
+    color: var(--iipe-danger);
+    margin-top: 4px;
+    border-top: 1px solid var(--iipe-border);
+    border-radius: 0 0 7px 7px;
+    padding-top: 9px;
+  }
+  .iipe-dropdown .iipe-danger-link:hover {
+    background: var(--iipe-danger-light);
+    color: var(--iipe-danger);
+  }
+  .iipe-dropdown-section {
+    padding: 8px 10px 4px;
+    margin-top: 4px;
+    border-top: 1px solid var(--iipe-border);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--iipe-muted);
+  }
+
+  /* ---------- Apps launcher dropdown ---------- */
+  .iipe-apps-menu .iipe-dropdown {
+    min-width: 310px;
+    max-height: min(72vh, 560px);
+    overflow-y: auto;
+  }
+  .iipe-apps-search {
+    padding: 4px 2px 8px;
+  }
+  .iipe-apps-search .iipe-input {
+    width: 100%;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+  }
+  .iipe-apps-viewtoggle {
+    display: flex;
+    gap: 4px;
+    padding: 0 2px 8px;
+    border-bottom: 1px solid var(--iipe-border);
+    margin-bottom: 4px;
+  }
+  .iipe-apps-viewtoggle button {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border: 1px solid var(--iipe-border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--iipe-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .iipe-apps-viewtoggle button:hover {
+    color: var(--iipe-primary);
+    border-color: var(--iipe-primary);
+  }
+  .iipe-apps-viewtoggle button.on {
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+    border-color: var(--iipe-primary-200);
+  }
+  .iipe-apps-submenu > summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--iipe-text);
+  }
+  .iipe-apps-submenu > summary::-webkit-details-marker {
+    display: none;
+  }
+  .iipe-apps-submenu > summary:hover {
+    background: var(--iipe-primary-50);
+  }
+  .iipe-apps-submenu-name {
+    flex: 1;
+    min-width: 0;
+  }
+  .iipe-apps-submenu[open] > summary {
+    color: var(--iipe-primary);
+  }
+  .iipe-apps-submenu > summary svg {
+    transition: transform 0.12s ease;
+    color: var(--iipe-muted);
+  }
+  .iipe-apps-submenu[open] > summary svg {
+    transform: rotate(90deg);
+  }
+  .iipe-apps-submenu-items {
+    padding-left: 8px;
+  }
+  .iipe-apps-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 7px;
+  }
+  .iipe-apps-row:hover {
+    background: var(--iipe-primary-50);
+  }
+  .iipe-apps-row > a {
+    flex: 1;
+    min-width: 0;
+  }
+  .iipe-apps-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 5px;
+    border-radius: 6px;
+    color: var(--iipe-muted);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: color 0.12s ease, transform 0.12s ease;
+  }
+  .iipe-dropdown .iipe-apps-star {
+    width: 34px;
+    padding: 7px 4px;
+  }
+  .iipe-apps-star:hover {
+    color: var(--iipe-primary);
+    transform: scale(1.08);
+  }
+  .iipe-apps-star.on {
+    color: #d97706;
+  }
+  .iipe-apps-star.on:hover {
+    color: #b45309;
+  }
+
+  /* ---------- Notifications ---------- */
+  .iipe-notif {
+    position: relative;
+  }
+  .iipe-notif > summary {
+    list-style: none;
+    cursor: pointer;
+    position: relative;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 8px;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.9);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .iipe-notif > summary:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+  .iipe-notif > summary::-webkit-details-marker {
+    display: none;
+  }
+  .iipe-notif-menu .iipe-dropdown {
+    min-width: 330px;
+    max-height: min(72vh, 560px);
+    overflow-y: auto;
+  }
+  .iipe-notif-markall {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--iipe-primary) !important;
+  }
+  .iipe-notif-item {
+    display: block !important;
+    padding: 9px 10px !important;
+    border-radius: 7px;
+  }
+  .iipe-notif-item.unread {
+    background: var(--iipe-primary-50);
+  }
+  .iipe-notif-item.unread:hover {
+    background: var(--iipe-primary-100);
+  }
+  .iipe-notif-title {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--iipe-text);
+  }
+  .iipe-notif-item:not(.unread) .iipe-notif-title {
+    font-weight: 500;
+  }
+  .iipe-notif-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--iipe-primary);
+    flex-shrink: 0;
+  }
+  .iipe-notif-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    background: #dc2626;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 0.6rem;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2px 4px;
+    min-width: 15px;
+    height: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- Breadcrumb ---------- */
+  .iipe-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--iipe-muted);
+    margin: 0 0 12px;
+  }
+  .iipe-breadcrumb a {
+    color: var(--iipe-muted);
+    transition: color 0.12s ease;
+  }
+  .iipe-breadcrumb a:hover {
+    color: var(--iipe-primary);
+    text-decoration: none;
+  }
+  .iipe-breadcrumb [aria-current="page"] {
+    color: var(--iipe-text);
+    font-weight: 600;
+  }
+  .iipe-breadcrumb-sep {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.55;
+  }
+
+  /* ---------- Footer (Academics Management System navy chrome) ---------- */
+  .iipe-footer {
+    background: var(--iipe-primary);
+    color: rgba(255, 255, 255, 0.92);
+    margin-top: auto;
+    padding: 0;
+  }
+  .iipe-footer-grid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 24px 24px;
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.2fr 1fr;
+    gap: 28px;
+  }
+  .iipe-footer-brand {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .iipe-footer-logo {
+    height: 64px;
+    width: auto;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 6px;
+  }
+  .iipe-footer-portal-title {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+  .iipe-footer-institute {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.95);
+  }
+  .iipe-footer-native {
+    font-size: 0.84rem;
+    margin-top: 3px;
+    opacity: 0.9;
+  }
+  .iipe-footer-block {
+    font-size: 0.85rem;
+    line-height: 1.65;
+  }
+  .iipe-footer-block h4 {
+    margin: 0 0 8px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+  .iipe-footer-block a {
+    display: block;
+    color: inherit;
+    padding: 2px 0;
+  }
+  .iipe-footer-block a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+  .iipe-footer-tagline {
+    font-style: italic;
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.76rem;
+  }
+  .iipe-footer-credit {
+    margin-top: 8px;
+    opacity: 0.88;
+    font-size: 0.75rem;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .iipe-footer-credit-name {
+    display: inline-block;
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    vertical-align: bottom;
+    font-weight: 600;
+    color: #ffffff;
+    transition: max-width 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease,
+      margin-left 0.25s ease;
+  }
+  .iipe-footer-bottom .iipe-footer-credit {
+    display: inline-block;
+    margin-top: 0;
+    font-size: inherit;
+    opacity: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+  }
+  .iipe-footer-bottom .iipe-footer-credit:hover,
+  .iipe-footer-bottom .iipe-footer-credit:focus-visible,
+  .iipe-footer-bottom .iipe-footer-credit:focus-within {
+    opacity: 1;
+  }
+  .iipe-footer-credit:hover .iipe-footer-credit-name,
+  .iipe-footer-credit:focus-within .iipe-footer-credit-name,
+  .iipe-footer-bottom:hover .iipe-footer-credit-name {
+    max-width: 300px;
+    opacity: 1;
+    margin-left: 4px;
+  }
+  .iipe-footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  .iipe-footer-bottom > span {
+    display: block;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    font-size: 0.75rem;
+    opacity: 0.9;
+    text-align: center;
+  }
+
+  /* ---------- Cards, Typography & Grid ---------- */
+  .iipe-card {
+    background: var(--iipe-surface);
+    border: 1px solid var(--iipe-border);
+    border-radius: var(--iipe-radius-lg);
+    padding: 20px 22px;
+    box-shadow: var(--iipe-shadow);
+    margin-bottom: 18px;
+  }
+  .iipe-card h2,
+  .iipe-card h3 {
+    margin-top: 0;
+  }
+  .iipe-grid {
+    display: grid;
+    gap: 18px;
+  }
+  .iipe-grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .iipe-page-title {
+    margin: 0 0 6px;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--iipe-text);
+    line-height: 1.22;
+  }
+  .iipe-page-sub {
+    color: var(--iipe-muted);
+    margin: 0 0 22px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+  .iipe-category-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--iipe-text);
+  }
+
+  /* ---------- Buttons & Forms ---------- */
+  .iipe-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 15px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+    background: var(--iipe-primary);
+    color: #ffffff;
+    text-decoration: none;
+    transition: background 0.15s ease, border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .iipe-btn:hover {
+    background: var(--iipe-primary-hover);
+    text-decoration: none;
+  }
+  .iipe-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--iipe-primary-100);
+  }
+  .iipe-btn.secondary {
+    background: var(--iipe-surface);
+    color: var(--iipe-text);
+    border-color: var(--iipe-border-strong);
+  }
+  .iipe-btn.secondary:hover {
+    background: var(--iipe-primary-50);
+    border-color: var(--iipe-primary-200);
+    color: var(--iipe-primary);
+  }
+  .iipe-btn.danger {
+    background: var(--iipe-danger);
+    color: #ffffff;
+  }
+  .iipe-btn.danger:hover {
+    filter: brightness(0.92);
+  }
+  .iipe-btn.ghost {
+    background: transparent;
+    color: var(--iipe-primary);
+  }
+  .iipe-btn.ghost:hover {
+    background: var(--iipe-primary-50);
+  }
+  .iipe-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .iipe-field {
+    margin-bottom: 14px;
+  }
+  .iipe-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--iipe-text-secondary);
+    margin-bottom: 6px;
+  }
+  .iipe-input,
+  .iipe-select,
+  .iipe-textarea {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--iipe-border-strong);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-family: inherit;
+    background: var(--iipe-surface);
+    color: var(--iipe-text);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .iipe-input,
+  .iipe-select {
+    min-height: 38px;
+  }
+  .iipe-input::placeholder,
+  .iipe-textarea::placeholder {
+    color: var(--iipe-muted);
+  }
+  .iipe-input:focus,
+  .iipe-select:focus,
+  .iipe-textarea:focus {
+    outline: none;
+    border-color: var(--iipe-primary);
+    box-shadow: 0 0 0 3px var(--iipe-primary-100);
+  }
+  .iipe-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  /* ---------- Table ---------- */
+  .iipe-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .iipe-table th,
+  .iipe-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--iipe-border);
+  }
+  .iipe-table thead th {
+    background: var(--iipe-surface-subtle);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--iipe-muted);
+  }
+  .iipe-table tbody tr:hover td {
+    background: var(--iipe-bg);
+  }
+  .iipe-table tr:last-child td {
+    border-bottom: none;
+  }
+  .iipe-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---------- Badges / Alerts ---------- */
+  .iipe-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border: 1px solid var(--iipe-primary-200);
+    background: var(--iipe-primary-50);
+    color: var(--iipe-primary);
+    white-space: nowrap;
+  }
+  [data-theme="dark"] .iipe-badge {
+    color: color-mix(in srgb, var(--iipe-primary) 30%, #ffffff);
+  }
+  .iipe-badge.accent {
+    border-color: var(--iipe-warning-border);
+    background: var(--iipe-warning-light);
+    color: var(--iipe-warning);
+  }
+  .iipe-badge.success {
+    border-color: var(--iipe-success-border);
+    background: var(--iipe-success-light);
+    color: var(--iipe-success);
+  }
+  .iipe-badge.danger {
+    border-color: var(--iipe-danger-border);
+    background: var(--iipe-danger-light);
+    color: var(--iipe-danger);
+  }
+
+  .iipe-alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    margin-bottom: 16px;
+    border: 1px solid var(--iipe-info-border);
+    background: var(--iipe-info-light);
+    color: var(--iipe-info);
+  }
+  .iipe-alert.success {
+    border-color: var(--iipe-success-border);
+    background: var(--iipe-success-light);
+    color: var(--iipe-success);
+  }
+  .iipe-alert.danger {
+    border-color: var(--iipe-danger-border);
+    background: var(--iipe-danger-light);
+    color: var(--iipe-danger);
+  }
+
+  .iipe-muted {
+    color: var(--iipe-muted);
+    font-size: 0.84rem;
+  }
+  .iipe-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .iipe-spacer {
+    flex: 1;
+  }
+
+  /* ---------- Modal ---------- */
+  .iipe-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .iipe-modal {
+    background: var(--iipe-surface);
+    border: 1px solid var(--iipe-border);
+    border-radius: 14px;
+    padding: 22px;
+    width: 100%;
+    max-width: 480px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--iipe-shadow-lg);
+  }
+
+  .iipe-table-responsive {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+  }
+
+  /* ---------- Legacy shell compatibility ---------- */
   .iipe-shell {
-    gap: 16px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin: 24px 0;
+  }
+  .iipe-content {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+/* ---------- Responsive (<= 1023px mobile drawer & fluid grid) ---------- */
+@media (max-width: 1023px) {
+  .iipe-menu-btn {
+    display: inline-flex;
+  }
+  .iipe-sidebar {
+    display: none;
+  }
+  .iipe-sidebar.mobile-open {
+    display: flex;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    width: 288px !important;
+    max-width: 85vw;
+    z-index: 80;
+    box-shadow: var(--iipe-shadow-lg);
+    border-right: 1px solid var(--iipe-border);
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-toggle {
+    display: none;
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-head-title {
+    display: block;
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-label {
+    display: inline;
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-glyph {
+    display: none;
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-item {
+    justify-content: flex-start;
+    padding: 8px 12px;
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-mobile-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--iipe-muted);
+    cursor: pointer;
+  }
+  .iipe-sidebar.mobile-open .iipe-sidebar-mobile-close:hover {
+    background: var(--iipe-surface-subtle);
+    color: var(--iipe-text);
+  }
+  .iipe-sidebar-drawer-backdrop.open {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 75;
+    background: rgba(15, 23, 42, 0.5);
+    backdrop-filter: blur(3px);
+  }
+  .iipe-page-inner {
+    padding: 18px 16px 28px;
   }
   .iipe-footer-grid {
     grid-template-columns: 1fr 1fr;
@@ -1122,98 +1444,30 @@ img, video, canvas, svg {
 }
 
 @media (max-width: 768px) {
-  .iipe-container {
-    padding: 0 12px;
-  }
-  /* Stacked layout: the sidebar spans the row, so resizing is disabled. */
-  .iipe-sidebar-resize {
-    display: none;
-  }
-  .iipe-shell {
-    flex-direction: column;
-    gap: 14px;
-    margin: 16px 0;
-    width: 100%;
-    /* Column mode: stretch children to the shell width instead of
-       fit-content, so wide children (tables, pill strips) can't blow
-       the page out sideways. */
-    align-items: stretch;
-  }
-  .iipe-content {
-    width: 100%;
-    min-width: 0;
-  }
-  .iipe-sidebar {
-    width: 100%;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    padding: 8px;
-  }
-  .iipe-sidebar-toggle {
-    display: none;
-  }
-  .iipe-sidebar-app {
-    width: 100%;
-    margin-bottom: 4px;
-    padding: 4px 6px;
-  }
-  .iipe-sidebar-heading {
-    width: 100%;
-    padding: 6px 6px 2px;
-    font-size: 0.7rem;
-  }
-  .iipe-sidebar.collapsed .iipe-sidebar-item,
-  .iipe-sidebar.collapsed .iipe-sidebar-label,
-  .iipe-sidebar.collapsed .iipe-sidebar-glyph {
-    display: revert;
-  }
-  .iipe-sidebar-item {
-    padding: 6px 10px;
-    font-size: 0.84rem;
-    border-radius: 6px;
-  }
   .iipe-topbar-inner {
     gap: 8px;
-    padding: 0 10px;
+    padding: 0 12px;
+  }
+  .iipe-app-divider {
+    display: none;
+  }
+  .iipe-logo-sub,
+  .iipe-user-name,
+  .iipe-user-role-tag {
+    display: none;
   }
   .iipe-nav {
     overflow-x: auto;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
   .iipe-nav::-webkit-scrollbar {
     display: none;
   }
-  .iipe-nav-item {
-    white-space: nowrap;
-    flex-shrink: 0;
-    padding: 6px 9px;
-    font-size: 0.84rem;
-  }
-  .iipe-app-badge {
-    font-size: 0.65rem;
-    padding: 2px 8px;
-    max-width: 130px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .iipe-logo-title {
-    font-size: 0.88rem;
-    white-space: nowrap;
-  }
-  .iipe-logo-sub,
-  .iipe-user-name {
-    display: none;
-  }
   .iipe-card {
-    padding: 14px;
+    padding: 16px;
   }
   .iipe-page-title {
-    font-size: 1.25rem;
-    margin: 16px 0 6px;
+    font-size: 1.4rem;
   }
   .iipe-dropdown {
     position: fixed;
@@ -1232,7 +1486,7 @@ img, video, canvas, svg {
   .iipe-footer-grid {
     grid-template-columns: 1fr;
     gap: 20px;
-    padding: 24px 12px 18px;
+    padding: 24px 16px 18px;
     text-align: center;
   }
   .iipe-footer-brand {
@@ -1240,97 +1494,11 @@ img, video, canvas, svg {
     align-items: center;
     text-align: center;
   }
-  .iipe-footer-portal-title {
-    font-size: 1.05rem;
-    margin-bottom: 3px;
-  }
-  .iipe-footer-institute {
-    font-size: 0.82rem;
-  }
-  .iipe-footer-bottom > span {
-    padding: 12px 8px;
-    text-align: center;
-    font-size: 0.74rem;
-    line-height: 1.6;
-  }
 }
 
 @media (max-width: 480px) {
-  .iipe-topbar-inner {
-    gap: 4px;
-    padding: 0 8px;
-    justify-content: space-between;
-  }
-  .iipe-logo {
-    gap: 6px;
-  }
-  .iipe-logo-img {
-    height: 28px;
-    padding: 2px;
-  }
-  .iipe-logo-title {
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-  .iipe-logo-sub {
-    display: none;
-  }
-  .iipe-theme-toggle {
-    padding: 4px 6px;
-    font-size: 0.76rem;
-  }
-  .iipe-nav-item {
-    padding: 4px 6px;
-    font-size: 0.78rem;
-  }
-  .iipe-app-badge {
-    display: none;
-  }
   .iipe-apps-label {
     display: none;
-  }
-  .iipe-row {
-    gap: 4px;
-    flex-wrap: nowrap;
-  }
-  .iipe-row .iipe-btn {
-    padding: 4px 8px;
-    font-size: 0.78rem;
-    flex-shrink: 0;
-  }
-  .iipe-user-btn {
-    padding: 4px 6px;
-  }
-  .iipe-footer {
-    padding-top: 0;
-  }
-  .iipe-footer-grid {
-    padding: 18px 10px 14px;
-    gap: 14px;
-  }
-  .iipe-footer-logo {
-    height: 48px;
-  }
-  .iipe-footer-portal-title {
-    font-size: 0.98rem;
-  }
-  .iipe-footer-institute {
-    font-size: 0.78rem;
-    line-height: 1.3;
-  }
-  .iipe-footer-native {
-    font-size: 0.74rem;
-  }
-  .iipe-footer-tagline {
-    font-size: 0.7rem;
-  }
-  .iipe-footer-bottom {
-    padding: 10px 8px;
-  }
-  .iipe-footer-bottom > span {
-    font-size: 0.72rem;
-    line-height: 1.5;
-    word-break: break-word;
   }
   .iipe-modal-overlay {
     align-items: flex-end;
@@ -1338,7 +1506,7 @@ img, video, canvas, svg {
   }
   .iipe-modal {
     max-width: 100%;
-    border-radius: 14px 14px 0 0;
+    border-radius: 16px 16px 0 0;
     max-height: 85vh;
   }
   .iipe-form-actions {

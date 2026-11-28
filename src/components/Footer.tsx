@@ -1,14 +1,13 @@
 import { apiPath } from "../lib/api";
+
 export type FooterLink = { label: string; href: string };
 
 export function Footer({
   year = new Date().getFullYear(),
   links,
-  note = "IIPE Intranet · Indian Institute of Petroleum and Energy (IIPE), Visakhapatnam. All Rights Reserved.",
+  note = "Indian Institute of Petroleum and Energy (IIPE), Visakhapatnam. All Rights Reserved.",
 }: {
   year?: number;
-  /** Quick Links for the 4th footer section. Falls back to the app's home
-      page so the footer always shows four filled sections. */
   links?: FooterLink[];
   note?: string;
 }) {
@@ -25,9 +24,6 @@ export function Footer({
           />
           <div>
             <div className="iipe-footer-portal-title">
-              IIPE Intranet
-            </div>
-            <div className="iipe-footer-institute">
               INDIAN INSTITUTE OF PETROLEUM AND ENERGY
             </div>
             <div className="iipe-footer-native">
@@ -51,7 +47,12 @@ export function Footer({
 
         <div className="iipe-footer-block">
           <h4>Contact</h4>
-          <div>support.erp@iipe.ac.in</div>
+          <div>
+            <a href="mailto:support.erp@iipe.ac.in">support.erp@iipe.ac.in</a>
+          </div>
+          <div>
+            <a href="mailto:academicsection@iipe.ac.in">academicsection@iipe.ac.in</a>
+          </div>
         </div>
 
         <div className="iipe-footer-block">
@@ -62,17 +63,16 @@ export function Footer({
                 {l.label}
               </a>
             ))}
+            <a href="https://iipe.ac.in" target="_blank" rel="noopener noreferrer">
+              IIPE Website
+            </a>
           </div>
         </div>
       </div>
 
       <div className="iipe-footer-bottom">
-        {/*suppressHydrationWarning: the year is computed from the clock at
-            render time and can differ between the server and the client
-            (timezones / year boundaries), which is a known hydration case.*/}
         <span suppressHydrationWarning>
           © {year} {note} ·{" "}
-          {/* Hovering exactly this credit phrase reveals the developer's name. */}
           <span
             className="iipe-footer-credit"
             title="Designed & Developed by Sanyasi Naidu Paila"

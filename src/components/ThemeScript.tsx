@@ -15,7 +15,7 @@ export type ThemeScriptProps = {
  */
 export function ThemeScript({
   defaultMode = "system",
-  primary = "#0b5d4f",
+  primary = "#004499",
   accent = "#d9a441",
 }: ThemeScriptProps) {
   const script = `(function(){try{

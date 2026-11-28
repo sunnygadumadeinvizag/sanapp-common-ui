@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { Logo } from "./Logo";
 import { Navbar, type NavItem } from "./Navbar";
@@ -13,19 +15,19 @@ export type HeaderProps = {
   appsLauncherHref?: string;
   /**
    * The current application's registry name (e.g. "Facilities Booking").
-   * Rendered as "You are in: <name>" after the nav so users always know where
-   * they are. Hidden on the platform apps (Main, SSO) and on signed-out pages.
+   * Rendered after a clean vertical divider in the topbar.
    */
   appName?: string;
   /**
    * True on pages shown to users who are NOT signed in (login, forgot/reset
    * password, access denied): hides signed-in-only chrome (the notification
-   * bell and the "You are in" badge).
+   * bell, sidebar hamburger, and application divider).
    */
   signedOut?: boolean;
+  /** Internal flag set by PageShell when a sidebar is present on the page. */
+  hasSidebar?: boolean;
 };
 
-/** Main and the SSO are the platform itself — no app badge or bell there. */
 const PLATFORM_APPS = new Set(["Main", "SSO"]);
 
 export function Header({
@@ -35,20 +37,54 @@ export function Header({
   appsLauncherHref,
   appName,
   signedOut = false,
+  hasSidebar = false,
 }: HeaderProps) {
-  const showBadge = !!appName && !PLATFORM_APPS.has(appName) && !signedOut;
+  const showAppTitle = !!appName && !PLATFORM_APPS.has(appName) && !signedOut;
   const showBell = !PLATFORM_APPS.has(appName ?? "") && !signedOut;
+
   return (
     <header className="iipe-topbar">
-      <div className="iipe-topbar-inner">
+      <div
+        className={`iipe-topbar-inner${
+          signedOut || !hasSidebar ? " iipe-topbar-constrained" : ""
+        }`}
+      >
+        {hasSidebar && !signedOut && (
+          <button
+            type="button"
+            className="iipe-menu-btn"
+            aria-label="Open menu"
+            onClick={() => window.dispatchEvent(new CustomEvent("iipe:sidebar-open"))}
+          >
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+        )}
+
         <Logo href={logoHref ?? "/"} />
-        <Navbar items={navItems} />
-        {showBadge && (
-          <span className="iipe-app-badge" title={`You are currently in ${appName}`}>
-            You are in: {appName}
+
+        {showAppTitle && (
+          <span className="iipe-app-divider" title={`You are currently in ${appName}`}>
+            {appName}
           </span>
         )}
-        <div className="iipe-row">
+
+        <Navbar items={navItems} />
+
+        <div className="iipe-row" style={{ gap: 8, flexWrap: "nowrap" }}>
           <ThemeToggle />
           {appsLauncherHref && <AppsMenu launcherHref={appsLauncherHref} />}
           {showBell && <Notifications />}

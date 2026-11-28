@@ -1,6 +1,5 @@
 "use client";
 import { apiPath } from "../lib/api";
-
 import type { ReactNode } from "react";
 
 export type UserMenuProps = {
@@ -8,7 +7,6 @@ export type UserMenuProps = {
   email?: string;
   role?: string;
   signOutHref: string;
-  /** Absolute URL of the user's profile picture (from the SSO). */
   avatarUrl?: string;
   children?: ReactNode;
 };
@@ -45,15 +43,31 @@ export function UserMenu({
           <span className="iipe-user-avatar">{initials(name) || "?"}</span>
         )}
         <span className="iipe-user-name">{name.split(" ")[0]}</span>
+        {role && <span className="iipe-user-role-tag">{role}</span>}
       </summary>
       <div className="iipe-dropdown">
         <div className="iipe-dropdown-header">
           <div className="iipe-dropdown-name">{name}</div>
-          {role && <div className="iipe-dropdown-meta">{role}</div>}
           {email && <div className="iipe-dropdown-meta">{email}</div>}
+          {role && <div className="iipe-dropdown-meta">Role: {role}</div>}
         </div>
         {children}
         <a className="iipe-danger-link" href={apiPath(signOutHref)}>
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
           Sign out
         </a>
       </div>

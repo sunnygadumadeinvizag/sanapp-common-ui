@@ -10,25 +10,31 @@ export type PageShellProps = {
   children: ReactNode;
   footerLinks?: FooterLink[];
   /**
-   * The current application's registry name. Shown in the header badge and at
-   * the top of the sidebar so users always know which app they are on.
+   * The current application's registry name. Shown in the header and at the
+   * top of the sidebar so users always know which app they are on.
    */
   appName?: string;
 };
 
 /**
- * Shared page frame for every IIPE application:
- * header (logo + nav + user menu), optional sidebar, content, footer.
+ * Shared full-bleed page frame for every IIPE application:
+ * sticky navy topbar, sticky white left sidebar + gray canvas main area, footer.
  */
-export function PageShell({ header, sidebarItems = [], children, footerLinks, appName }: PageShellProps) {
+export function PageShell({
+  header,
+  sidebarItems = [],
+  children,
+  footerLinks,
+  appName,
+}: PageShellProps) {
   return (
     <>
-      <Header {...header} appName={appName} />
-      <div className="iipe-container">
-        <div className="iipe-shell">
-          <Sidebar items={sidebarItems} appName={appName} />
-          <main className="iipe-content">{children}</main>
-        </div>
+      <Header {...header} appName={appName} hasSidebar={sidebarItems.length > 0} />
+      <div className="iipe-workspace">
+        <Sidebar items={sidebarItems} appName={appName} />
+        <main className="iipe-main">
+          <div className="iipe-page-inner">{children}</div>
+        </main>
       </div>
       <Footer links={footerLinks} />
     </>

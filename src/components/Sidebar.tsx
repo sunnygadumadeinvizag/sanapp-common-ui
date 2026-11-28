@@ -1,6 +1,7 @@
 "use client";
 import {
   useEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -14,8 +15,8 @@ import type { NavItem } from "./Navbar";
 const STORAGE_KEY = "iipe.sidebar.collapsed";
 /** Origin-wide preference for the expanded sidebar width, in pixels. */
 const WIDTH_KEY = "iipe.sidebar.width";
-const DEFAULT_WIDTH = 220;
-const MIN_WIDTH = 160;
+const DEFAULT_WIDTH = 256;
+const MIN_WIDTH = 200;
 const MAX_WIDTH = 420;
 
 /** Up to two initials from the first two words, e.g. "Facilities Home" -> "FH". */
@@ -28,8 +29,7 @@ function initials(label: string): string {
     .join("");
 }
 
-function Chevron({ dir }: { dir: "left" | "right" }) {
-  const d = dir === "left" ? "M15 18l-6-6 6-6" : "M9 18l6-6-6-6";
+function CollapseIcon({ collapsed }: { collapsed: boolean }) {
   return (
     <svg
       width="16"
@@ -37,12 +37,14 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
     >
-      <path d={d} />
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <line x1="9" y1="3" x2="9" y2="21" />
+      {collapsed ? <path d="M13 9l3 3-3 3" /> : <path d="M15 9l-3 3 3 3" />}
     </svg>
   );
 }
@@ -51,15 +53,15 @@ export function Sidebar({ items, appName }: { items: NavItem[]; appName?: string
   const [collapsed, setCollapsed] = useState(false);
   const [width, setWidth] = useState(DEFAULT_WIDTH);
   const [resizing, setResizing] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const drag = useRef<{ startX: number; startWidth: number } | null>(null);
-  // Latest width, so pointer handlers can persist it without stale closures.
   const widthRef = useRef(width);
 
   useEffect(() => {
     widthRef.current = width;
   }, [width]);
 
-  // Hydration-safe: start expanded, then restore the stored preferences.
   useEffect(() => {
     try {
       setCollapsed(localStorage.getItem(STORAGE_KEY) === "1");
@@ -68,8 +70,21 @@ export function Sidebar({ items, appName }: { items: NavItem[]; appName?: string
         setWidth(stored);
       }
     } catch {
-      /* localStorage unavailable (private mode) — keep the defaults */
+      /* localStorage unavailable */
     }
+  }, []);
+
+  useEffect(() => {
+    const onOpen = () => setMobileOpen(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("iipe:sidebar-open", onOpen);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("iipe:sidebar-open", onOpen);
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   function toggle() {
@@ -88,7 +103,6 @@ export function Sidebar({ items, appName }: { items: NavItem[]; appName?: string
     return Math.min(MAX_WIDTH, Math.max(MIN_WIDTH, value));
   }
 
-  /** Apply a new width and persist it as the shared preference. */
   function commit(value: number) {
     setWidth(value);
     try {
@@ -132,66 +146,148 @@ export function Sidebar({ items, appName }: { items: NavItem[]; appName?: string
     commit(clamp(widthRef.current + (e.key === "ArrowRight" ? 16 : -16)));
   }
 
+  const filteredItems = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter((item) => !item.heading && item.label.toLowerCase().includes(q));
+  }, [items, query]);
+
   if (items.length === 0) return null;
 
+  const linkCount = items.filter((i) => !i.heading && i.href).length;
+
   return (
-    <aside
-      className={`iipe-sidebar${collapsed ? " collapsed" : ""}${resizing ? " resizing" : ""}`}
-      aria-label="Secondary"
-      style={{ "--iipe-sidebar-width": `${width}px` } as CSSProperties}
-    >
+    <>
       <div
-        className="iipe-sidebar-resize"
-        role="separator"
-        aria-orientation="vertical"
-        aria-label="Resize sidebar"
-        title="Drag to resize"
-        tabIndex={collapsed ? -1 : 0}
-        onPointerDown={onResizeStart}
-        onPointerMove={onResizeMove}
-        onPointerUp={onResizeEnd}
-        onPointerCancel={onResizeEnd}
-        onKeyDown={onResizeKey}
-        onDoubleClick={() => commit(DEFAULT_WIDTH)}
+        className={`iipe-sidebar-drawer-backdrop${mobileOpen ? " open" : ""}`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
       />
-      <button
-        type="button"
-        className="iipe-sidebar-toggle"
-        onClick={toggle}
-        aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+      <aside
+        className={`iipe-sidebar${collapsed ? " collapsed" : ""}${resizing ? " resizing" : ""}${
+          mobileOpen ? " mobile-open" : ""
+        }`}
+        aria-label="Secondary"
+        style={{ "--iipe-sidebar-width": `${width}px` } as CSSProperties}
       >
-        <Chevron dir={collapsed ? "right" : "left"} />
-      </button>
-      {appName && (
-        <div className="iipe-sidebar-app" title={appName}>
-          <span className="iipe-sidebar-glyph">{initials(appName)}</span>
-          <span className="iipe-sidebar-label">{appName}</span>
+        <div
+          className="iipe-sidebar-resize"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize sidebar"
+          title="Drag to resize"
+          tabIndex={collapsed ? -1 : 0}
+          onPointerDown={onResizeStart}
+          onPointerMove={onResizeMove}
+          onPointerUp={onResizeEnd}
+          onPointerCancel={onResizeEnd}
+          onKeyDown={onResizeKey}
+          onDoubleClick={() => commit(DEFAULT_WIDTH)}
+        />
+
+        <div className="iipe-sidebar-head">
+          <span className="iipe-sidebar-head-title" title={appName}>
+            {appName ? `${appName} · Menu` : "Menu"}
+          </span>
+          <button
+            type="button"
+            className="iipe-sidebar-toggle"
+            onClick={toggle}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            <CollapseIcon collapsed={collapsed} />
+          </button>
+          <button
+            type="button"
+            className="iipe-sidebar-mobile-close"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close menu"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </div>
-      )}
-      {items.map((item) =>
-        item.href ? (
-          <a
-            key={item.label}
-            href={apiPath(item.href)}
-            className={`iipe-sidebar-item${item.active ? " active" : ""}${item.heading ? " iipe-sidebar-heading" : ""}`}
-            aria-current={item.active ? "page" : undefined}
-            title={collapsed && !item.heading ? item.label : undefined}
-          >
-            <span className="iipe-sidebar-glyph">{item.heading ? "" : initials(item.label)}</span>
-            <span className="iipe-sidebar-label">{item.label}</span>
-          </a>
-        ) : (
-          <div
-            key={item.label}
-            className={`iipe-sidebar-item iipe-sidebar-heading`}
-            aria-hidden={collapsed || undefined}
-          >
-            <span className="iipe-sidebar-glyph" />
-            <span className="iipe-sidebar-label">{item.label}</span>
+
+        {(!collapsed || mobileOpen) && linkCount >= 4 && (
+          <div className="iipe-sidebar-search-wrap">
+            <div className="iipe-sidebar-search-box">
+              <span className="iipe-sidebar-search-icon" aria-hidden="true">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+              </span>
+              <input
+                type="search"
+                className="iipe-sidebar-search"
+                placeholder="Search pages"
+                aria-label="Search sidebar pages"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+            </div>
           </div>
-        )
-      )}
-    </aside>
+        )}
+
+        <nav className="iipe-sidebar-nav" aria-label="Sidebar navigation">
+          {filteredItems.length === 0 ? (
+            <p className="iipe-muted" style={{ padding: "8px 12px", margin: 0 }}>
+              No matching pages.
+            </p>
+          ) : (
+            filteredItems.map((item) =>
+              item.href ? (
+                <a
+                  key={item.label}
+                  href={apiPath(item.href)}
+                  onClick={() => setMobileOpen(false)}
+                  className={`iipe-sidebar-item${item.active ? " active" : ""}${
+                    item.heading ? " iipe-sidebar-heading" : ""
+                  }`}
+                  aria-current={item.active ? "page" : undefined}
+                  title={collapsed && !mobileOpen && !item.heading ? item.label : undefined}
+                >
+                  <span className="iipe-sidebar-glyph">
+                    {item.heading ? "" : initials(item.label)}
+                  </span>
+                  <span className="iipe-sidebar-label">{item.label}</span>
+                </a>
+              ) : (
+                <div
+                  key={item.label}
+                  className="iipe-sidebar-item iipe-sidebar-heading"
+                  aria-hidden={(collapsed && !mobileOpen) || undefined}
+                >
+                  <span className="iipe-sidebar-glyph" />
+                  <span className="iipe-sidebar-label">{item.label}</span>
+                </div>
+              )
+            )
+          )}
+        </nav>
+      </aside>
+    </>
   );
 }

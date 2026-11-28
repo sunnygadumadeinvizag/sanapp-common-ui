@@ -8,7 +8,6 @@ export type { AppNotificationItem, AppNotificationList };
 
 const POLL_MS = 30_000;
 
-/** "5m ago" / "3h ago" / "2d ago" — coarse relative time for the dropdown. */
 function timeAgo(iso: string): string {
   const ms = Date.now() - new Date(iso).getTime();
   if (ms < 60_000) return "just now";
@@ -21,13 +20,6 @@ function timeAgo(iso: string): string {
   return new Date(iso).toLocaleDateString();
 }
 
-/**
- * Header notification bell shown in EVERY application, next to the profile
- * dropdown. Reads the app's own /api/notifications proxy (which asks the
- * central hub in sanapp-main), so the user sees notifications from ALL
- * applications, grouped into per-app sections. Polls every 30s; clicking an
- * item marks it read and follows its deep link into the pushing app.
- */
 export function Notifications() {
   const [data, setData] = useState<AppNotificationList | null>(null);
   const [denied, setDenied] = useState(false);
@@ -40,8 +32,6 @@ export function Notifications() {
         cache: "no-store",
       });
       if (!res.ok) {
-        // 401 on signed-out pages (e.g. the SSO login screen) — show the
-        // sign-in hint instead of an endless spinner.
         setDenied(true);
         setData({ notifications: [], unread: 0, total: 0, page: 1, limit: 30 });
         return;
@@ -56,7 +46,7 @@ export function Notifications() {
         limit: 30,
       });
     } catch {
-      /* transient — next poll retries */
+      /* transient */
     }
   }, []);
 
@@ -74,8 +64,6 @@ export function Notifications() {
         method: "POST",
         headers: { "content-type": "application/json" },
         credentials: "same-origin",
-        // scope "all": the bell is cross-app, so "mark all as read" must clear
-        // every application's notifications, not just the one hosting the bell.
         body: JSON.stringify(all ? { all: true, scope: "all" } : { ids }),
       }).catch(() => {});
     } catch {
@@ -94,7 +82,6 @@ export function Notifications() {
     );
   }, []);
 
-  // Group by application; apps ordered by their most recent notification.
   const grouped = useMemo(() => {
     const map = new Map<string, { appName: string; items: AppNotificationItem[] }>();
     for (const n of data?.notifications ?? []) {
@@ -113,7 +100,7 @@ export function Notifications() {
   return (
     <details className="iipe-notif iipe-notif-menu" aria-label="Notifications">
       <summary title="Notifications">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
           <path d="M13.7 21a2 2 0 01-3.4 0" />
         </svg>
@@ -133,7 +120,7 @@ export function Notifications() {
 
         {data !== null && unread > 0 && (
           <button type="button" className="iipe-notif-markall" onClick={() => markRead([], true)}>
-            ✓ Mark all as read
+            Mark all as read
           </button>
         )}
 
@@ -167,7 +154,7 @@ export function Notifications() {
                 >
                   <div className="iipe-notif-title">
                     {!n.read && <span className="iipe-notif-dot" aria-hidden="true" />}
-                    {n.title}
+                    <span>{n.title}</span>
                   </div>
                   {n.body && <div className="iipe-dropdown-meta">{n.body}</div>}
                   <div className="iipe-dropdown-meta">{timeAgo(n.createdAt)}</div>
