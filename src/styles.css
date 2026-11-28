@@ -24,8 +24,8 @@
   --iipe-text: #111827;
   --iipe-text-secondary: #374151;
   --iipe-muted: #6b7280;
-  --iipe-border: #e5e7eb;
-  --iipe-border-strong: #d1d5db;
+  --iipe-border: #e2e8f0;
+  --iipe-border-strong: #cbd5e1;
 
   --iipe-danger: #b91c1c;
   --iipe-danger-light: #fef2f2;
@@ -42,7 +42,8 @@
 
   --iipe-radius: 0.5rem;
   --iipe-radius-lg: 0.75rem;
-  --iipe-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+  --iipe-shadow: 0 1px 3px rgba(15, 23, 42, 0.04),
+    0 1px 2px rgba(15, 23, 42, 0.02);
   --iipe-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08),
     0 2px 4px -2px rgba(15, 23, 42, 0.04);
   --iipe-shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.14),
@@ -82,8 +83,13 @@
 }
 
 @layer base {
-  * {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
     box-sizing: border-box;
+    border-color: var(--iipe-border);
   }
 
   body {
@@ -1159,12 +1165,13 @@
   .iipe-btn.secondary {
     background: var(--iipe-surface);
     color: var(--iipe-text);
-    border-color: var(--iipe-border-strong);
+    border-color: var(--iipe-border);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   }
   .iipe-btn.secondary:hover {
-    background: var(--iipe-primary-50);
-    border-color: var(--iipe-primary-200);
-    color: var(--iipe-primary);
+    background: var(--iipe-bg);
+    border-color: var(--iipe-border-strong);
+    color: var(--iipe-text);
   }
   .iipe-btn.danger {
     background: var(--iipe-danger);
@@ -1211,6 +1218,16 @@
   .iipe-input,
   .iipe-select {
     min-height: 38px;
+  }
+  .iipe-input:hover:not(:focus),
+  .iipe-select:hover:not(:focus),
+  .iipe-textarea:hover:not(:focus) {
+    border-color: #94a3b8;
+  }
+  [data-theme="dark"] .iipe-input:hover:not(:focus),
+  [data-theme="dark"] .iipe-select:hover:not(:focus),
+  [data-theme="dark"] .iipe-textarea:hover:not(:focus) {
+    border-color: #475569;
   }
   .iipe-input::placeholder,
   .iipe-textarea::placeholder {
@@ -1270,7 +1287,7 @@
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.02em;
-    border: 1px solid var(--iipe-primary-200);
+    border: 1px solid color-mix(in srgb, var(--iipe-primary) 16%, transparent);
     background: var(--iipe-primary-50);
     color: var(--iipe-primary);
     white-space: nowrap;
