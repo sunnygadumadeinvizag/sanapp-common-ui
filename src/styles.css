@@ -18,9 +18,16 @@
   --iipe-primary-light: var(--iipe-primary-50);
   --iipe-accent: #d9a441;
 
-  --iipe-bg: #f9fafb;
+  --iipe-bg: #f6f8fc;
   --iipe-surface: #ffffff;
-  --iipe-surface-subtle: #f3f4f6;
+  --iipe-surface-subtle: #f1f5f9;
+  --iipe-canvas-bg:
+    radial-gradient(ellipse 90% 420px at 50% -60px, color-mix(in srgb, var(--iipe-primary) 7%, transparent), transparent 72%),
+    linear-gradient(180deg, #fafcff 0%, #f4f7fb 100%);
+  --iipe-auth-canvas:
+    radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--iipe-primary) 8%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 86% 82%, color-mix(in srgb, var(--iipe-accent) 9%, transparent) 0%, transparent 48%),
+    linear-gradient(180deg, #fafcff 0%, #f2f6fc 100%);
   --iipe-text: #111827;
   --iipe-text-secondary: #374151;
   --iipe-muted: #6b7280;
@@ -43,7 +50,7 @@
   --iipe-radius: 0.5rem;
   --iipe-radius-lg: 0.75rem;
   --iipe-shadow: 0 1px 3px rgba(15, 23, 42, 0.04),
-    0 1px 2px rgba(15, 23, 42, 0.02);
+    0 4px 12px -4px rgba(15, 23, 42, 0.04);
   --iipe-shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08),
     0 2px 4px -2px rgba(15, 23, 42, 0.04);
   --iipe-shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.14),
@@ -53,9 +60,16 @@
 }
 
 [data-theme="dark"] {
-  --iipe-bg: #0b1120;
+  --iipe-bg: #0a101d;
   --iipe-surface: #111827;
-  --iipe-surface-subtle: #1f2937;
+  --iipe-surface-subtle: #1b2436;
+  --iipe-canvas-bg:
+    radial-gradient(ellipse 90% 420px at 50% -80px, color-mix(in srgb, var(--iipe-primary) 22%, transparent), transparent 72%),
+    linear-gradient(180deg, #0d1526 0%, #090e1a 100%);
+  --iipe-auth-canvas:
+    radial-gradient(circle at 16% 18%, color-mix(in srgb, var(--iipe-primary) 24%, transparent) 0%, transparent 46%),
+    radial-gradient(circle at 84% 82%, color-mix(in srgb, var(--iipe-accent) 12%, transparent) 0%, transparent 46%),
+    linear-gradient(180deg, #0d1526 0%, #080d18 100%);
   --iipe-text: #f8fafc;
   --iipe-text-secondary: #cbd5e1;
   --iipe-muted: #94a3b8;
@@ -98,7 +112,8 @@
       "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background: var(--iipe-bg);
+    background-color: var(--iipe-bg);
+    background: var(--iipe-canvas-bg);
     color: var(--iipe-text);
     font-size: 0.9375rem;
     line-height: 1.55;
@@ -152,7 +167,8 @@
     align-items: center;
     justify-content: center;
     padding: 36px 20px;
-    background: var(--iipe-bg);
+    background-color: var(--iipe-bg);
+    background: var(--iipe-auth-canvas);
   }
 
   /* Legacy container helper (kept for pages outside PageShell) */
@@ -329,7 +345,8 @@
   .iipe-main {
     flex: 1;
     min-width: 0;
-    background: var(--iipe-bg);
+    background-color: var(--iipe-bg);
+    background: var(--iipe-canvas-bg);
     display: flex;
     flex-direction: column;
   }
@@ -350,6 +367,7 @@
     flex-shrink: 0;
     background: var(--iipe-surface);
     border-right: 1px solid var(--iipe-border);
+    box-shadow: 1px 0 0 rgba(15, 23, 42, 0.03);
     display: flex;
     flex-direction: column;
     transition: width 0.18s ease;
