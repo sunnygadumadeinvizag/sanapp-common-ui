@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 export type UserMenuProps = {
   name: string;
+  username?: string;
   email?: string;
   role?: string;
   signOutHref: string;
@@ -13,26 +14,28 @@ export type UserMenuProps = {
 
 const SALUTATION_RE = /^(prof|dr|mr|mrs|ms|miss|shri|smt|er|ar)\.?$/i;
 
+function stripLeadingSalutation(parts: string[]): string[] {
+  return parts.length > 1 && SALUTATION_RE.test(parts[0]) ? parts.slice(1) : parts;
+}
+
 function initials(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  const meaningful =
-    parts.length > 1 && SALUTATION_RE.test(parts[0]) ? parts.slice(1) : parts;
-  return meaningful
-    .slice(0, 2)
+  const parts = stripLeadingSalutation(name.trim().split(/\s+/).filter(Boolean));
+  return parts
+    .slice(0, 3)
     .map((w) => w[0]?.toUpperCase())
     .join("");
 }
 
-function shortDisplayName(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (parts.length >= 2 && SALUTATION_RE.test(parts[0])) {
-    return `${parts[0]} ${parts[1]}`;
-  }
+function headerLabel(name: string, username?: string, email?: string) {
+  if (username?.trim()) return username.trim();
+  if (email?.includes("@")) return email.split("@")[0].trim();
+  const parts = stripLeadingSalutation(name.trim().split(/\s+/).filter(Boolean));
   return parts[0] ?? "";
 }
 
 export function UserMenu({
   name,
+  username,
   email,
   role,
   signOutHref,
@@ -47,13 +50,13 @@ export function UserMenu({
             className="iipe-user-avatar-img"
             src={avatarUrl}
             alt=""
-            width={26}
-            height={26}
+            width={28}
+            height={28}
           />
         ) : (
           <span className="iipe-user-avatar">{initials(name) || "?"}</span>
         )}
-        <span className="iipe-user-name">{shortDisplayName(name)}</span>
+        <span className="iipe-user-name">{headerLabel(name, username, email)}</span>
       </summary>
       <div className="iipe-dropdown">
         <div className="iipe-dropdown-header">

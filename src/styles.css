@@ -660,8 +660,8 @@
     flex-shrink: 0;
   }
   .iipe-user-avatar {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.32);
@@ -670,7 +670,8 @@
     align-items: center;
     justify-content: center;
     font-weight: 700;
-    font-size: 0.72rem;
+    font-size: 0.65rem;
+    letter-spacing: -0.02em;
     flex-shrink: 0;
   }
   .iipe-user-role-tag {
