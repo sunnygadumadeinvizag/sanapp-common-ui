@@ -18,19 +18,16 @@
   --iipe-primary-light: var(--iipe-primary-50);
   --iipe-accent: #d9a441;
 
-  --iipe-bg: #f6f8fc;
+  --iipe-bg: #ffffff;
   --iipe-surface: #ffffff;
-  --iipe-surface-subtle: #f1f5f9;
-  --iipe-canvas-bg:
-    radial-gradient(ellipse 90% 420px at 50% -60px, color-mix(in srgb, var(--iipe-primary) 7%, transparent), transparent 72%),
-    linear-gradient(180deg, #fafcff 0%, #f4f7fb 100%);
+  --iipe-surface-subtle: #f8fafc;
+  --iipe-canvas-bg: #ffffff;
   --iipe-auth-canvas:
-    radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--iipe-primary) 8%, transparent) 0%, transparent 45%),
-    radial-gradient(circle at 86% 82%, color-mix(in srgb, var(--iipe-accent) 9%, transparent) 0%, transparent 48%),
-    linear-gradient(180deg, #fafcff 0%, #f2f6fc 100%);
-  --iipe-text: #111827;
-  --iipe-text-secondary: #374151;
-  --iipe-muted: #6b7280;
+    radial-gradient(circle at 14% 18%, color-mix(in srgb, var(--iipe-primary) 5%, transparent) 0%, transparent 45%),
+    #ffffff;
+  --iipe-text: #0f172a;
+  --iipe-text-secondary: #334155;
+  --iipe-muted: #64748b;
   --iipe-border: #e2e8f0;
   --iipe-border-strong: #cbd5e1;
 
@@ -122,6 +119,14 @@
     min-height: 100vh;
     min-height: 100dvh;
     overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--iipe-text);
+    letter-spacing: -0.02em;
   }
 
   table {
