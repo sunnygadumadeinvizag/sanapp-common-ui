@@ -11,13 +11,24 @@ export type UserMenuProps = {
   children?: ReactNode;
 };
 
+const SALUTATION_RE = /^(prof|dr|mr|mrs|ms|miss|shri|smt|er|ar)\.?$/i;
+
 function initials(name: string) {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  const meaningful =
+    parts.length > 1 && SALUTATION_RE.test(parts[0]) ? parts.slice(1) : parts;
+  return meaningful
     .slice(0, 2)
     .map((w) => w[0]?.toUpperCase())
     .join("");
+}
+
+function shortDisplayName(name: string) {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length >= 2 && SALUTATION_RE.test(parts[0])) {
+    return `${parts[0]} ${parts[1]}`;
+  }
+  return parts[0] ?? "";
 }
 
 export function UserMenu({
@@ -42,8 +53,7 @@ export function UserMenu({
         ) : (
           <span className="iipe-user-avatar">{initials(name) || "?"}</span>
         )}
-        <span className="iipe-user-name">{name.split(" ")[0]}</span>
-        {role && <span className="iipe-user-role-tag">{role}</span>}
+        <span className="iipe-user-name">{shortDisplayName(name)}</span>
       </summary>
       <div className="iipe-dropdown">
         <div className="iipe-dropdown-header">
